@@ -5,7 +5,7 @@ struct LoginView: View {
     @State private var model = LoginViewModel()
     @FocusState private var focusedField: Field?
 
-    private enum Field {
+    fileprivate enum Field {
         case username
         case password
     }

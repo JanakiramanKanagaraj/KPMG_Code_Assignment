@@ -13,8 +13,8 @@ final class AppSession {
     private(set) var phase: Phase = .launching
     let homeModel: HomeViewModel
 
-    init(homeModel: HomeViewModel = HomeViewModel()) {
-        self.homeModel = homeModel
+    init(homeModel: HomeViewModel? = nil) {
+        self.homeModel = homeModel ?? HomeViewModel()
     }
 
     func appDidBecomeReady() {
