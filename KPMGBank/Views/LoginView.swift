@@ -61,6 +61,7 @@ private struct LoginHeader: View {
 private struct LoginForm: View {
     @Binding var username: String
     @Binding var password: String
+    @State private var isPasswordVisible = false
     let errorMessage: String?
     let focusedField: FocusState<LoginView.Field?>.Binding
     let onLogin: () -> Void
@@ -76,12 +77,37 @@ private struct LoginForm: View {
                 .onSubmit { focusedField.wrappedValue = .password }
                 .accessibilityLabel("Username")
 
-            SecureField("Password", text: $password)
+            HStack(spacing: 0) {
+                Group {
+                    if isPasswordVisible {
+                        TextField("Password", text: $password)
+                    } else {
+                        SecureField("Password", text: $password)
+                    }
+                }
+                .textFieldStyle(.plain)
                 .textContentType(.password)
                 .focused(focusedField, equals: .password)
                 .submitLabel(.go)
                 .onSubmit(onLogin)
                 .accessibilityLabel("Password")
+
+                Button {
+                    isPasswordVisible.toggle()
+                } label: {
+                    Image(systemName: isPasswordVisible ? "eye.slash" : "eye")
+                        .foregroundStyle(.secondary)
+                        .frame(width: 44, height: 44)
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(isPasswordVisible ? "Hide password" : "Show password")
+            }
+            .padding(.leading, 12)
+            .background(.background, in: RoundedRectangle(cornerRadius: 6))
+            .overlay {
+                RoundedRectangle(cornerRadius: 6)
+                    .stroke(Color(.separator), lineWidth: 0.5)
+            }
 
             if let errorMessage {
                 Label(errorMessage, systemImage: "exclamationmark.circle.fill")

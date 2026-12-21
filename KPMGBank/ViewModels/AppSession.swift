@@ -10,23 +10,34 @@ final class AppSession {
         case loggedIn
     }
 
+    private enum StorageKey {
+        static let isLoggedIn = "isLoggedIn"
+    }
+
     private(set) var phase: Phase = .launching
     let homeModel: HomeViewModel
+    private let userDefaults: UserDefaults
 
-    init(homeModel: HomeViewModel? = nil) {
+    init(
+        homeModel: HomeViewModel? = nil,
+        userDefaults: UserDefaults = .standard
+    ) {
         self.homeModel = homeModel ?? HomeViewModel()
+        self.userDefaults = userDefaults
     }
 
     func appDidBecomeReady() {
         guard phase == .launching else { return }
-        phase = .loggedOut
+        phase = userDefaults.bool(forKey: StorageKey.isLoggedIn) ? .loggedIn : .loggedOut
     }
 
     func logIn() {
+        userDefaults.set(true, forKey: StorageKey.isLoggedIn)
         phase = .loggedIn
     }
 
     func logOut() {
+        userDefaults.removeObject(forKey: StorageKey.isLoggedIn)
         phase = .loggedOut
     }
 }
