@@ -25,12 +25,8 @@ struct RootView: View {
 struct SplashView: View {
     var body: some View {
         ZStack {
-            LinearGradient(
-                colors: [.indigo, .blue],
-                startPoint: .topLeading,
-                endPoint: .bottomTrailing
-            )
-            .ignoresSafeArea()
+            Color.white
+                .ignoresSafeArea()
 
             VStack(spacing: 16) {
                 Image(systemName: "building.columns.fill")
@@ -42,8 +38,9 @@ struct SplashView: View {
                     .font(.headline)
                     .opacity(0.85)
             }
-            .foregroundStyle(.white)
+            .foregroundStyle(.indigo)
             .accessibilityElement(children: .combine)
         }
+        .preferredColorScheme(.light)
     }
 }

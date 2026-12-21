@@ -50,7 +50,7 @@ private struct LoginHeader: View {
             Text("Welcome to Horizon Bank")
                 .font(.title2.bold())
                 .multilineTextAlignment(.center)
-            Text("Use testuser and Password123 to access the demo.")
+            Text("**Use testuser and Password123 to access the demo.**")
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
